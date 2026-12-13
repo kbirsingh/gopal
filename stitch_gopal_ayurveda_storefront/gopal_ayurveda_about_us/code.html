@@ -1,0 +1,265 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Gopal Ayurveda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#143020',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E422D',
+        'on-primary-container': '#F5FFF4',
+        'secondary': '#556158',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9E6DA',
+        'on-secondary-container': '#131E17',
+        'tertiary': '#8C784E',
+        'on-tertiary': '#0E0E0E',
+        'tertiary-container': '#F3ECE0',
+        'on-tertiary-container': '#3D321B',
+        'accent': '#8C784E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF7EE',
+        'on-background': '#1A1C1A',
+        'surface': '#FAF7EE',
+        'on-surface': '#1A1C1A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F1E5',
+        'surface-container': '#EFEAD9',
+        'surface-container-high': '#E7E1CE',
+        'surface-container-highest': '#DFD8C3',
+        'on-surface-variant': '#464B45',
+        'outline': '#727973',
+        'outline-variant': '#DCD5C3',
+        'inverse-surface': '#143020',
+        'inverse-on-surface': '#FAF7EE',
+        'inverse-primary': '#AECEB7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-gutter-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md text-center">
+      <p class="font-label text-label-md text-on-primary">Free shipping on orders above ₹999 · Pure, traditional Ayurveda</p>
+      <span class="hidden sm:inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-sm">WELCOME10</span>
+    </div>
+  </div>
+
+  <!-- Shared Navigation -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="../gopal-homepage/GopalHomepage.html" class="flex items-center gap-gutter-sm text-primary">
+        <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">spa</span>
+        <span class="font-headline text-headline-md text-primary tracking-tight">gopal</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="../gopal-homepage/GopalHomepage.html" class="font-label text-label-lg text-on-surface hover:text-primary">Home</a>
+        <a href="../gopal-shop/GopalShop.html" class="font-label text-label-lg text-on-surface hover:text-primary">Shop</a>
+        <a href="../gopal-about/GopalAbout.html" class="font-label text-label-lg text-primary border-b-2 border-primary pb-0.5">About Us</a>
+        <a href="../gopal-contact/GopalContact.html" class="font-label text-label-lg text-on-surface hover:text-primary">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../gopal-shop/GopalShop.html" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </a>
+        <a href="../gopal-cart/GopalCart.html" aria-label="Shopping cart" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span>Cart</span>
+          <span class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-surface-container-lowest text-primary font-label text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1">
+    <!-- Hero Story Header -->
+    <section class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+        <span class="inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-md">Our Story</span>
+        <h1 class="font-display text-display-lg-mobile lg:text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">
+          Classical Ayurveda, crafted without shortcuts
+        </h1>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          Gopal was founded in Indore with a simple conviction: everyday Ayurvedic oils, churnas, and herbs should be as pure and unhurried as the kitchens and apothecaries they came from.
+        </p>
+        <a href="../gopal-shop/GopalShop.html" class="inline-flex items-center justify-center rounded-full bg-primary text-on-primary px-6 py-3 font-label text-label-lg hover:bg-primary-container">
+          Explore the Apothecary
+        </a>
+      </div>
+      <div class="lg:col-span-6 rounded-xl overflow-hidden border border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrAGBdOFQRnoKNvnowxyaSW9X2zty03BUK7bwjasCnBxzdMJregFFCy2BpVOCEVmtD-DB7tRcjU7PTgelKa6kqC7HwO1Q7hXdL7OaUI8ZsHWy9LMnk8fRjDMzGqtCr8_R1kXuFYd0pZvVoj0VL2ocTWpJhD9tJlu0PxY0v_0KRjPpywRuLMCaGA50NTrmPB2cRfJgMeAGPqP2tqR8KMwy2TXzPSXL1-4pG7YmqWLueR2Cw" alt="Gopal organic Ayurvedic herb farm at golden hour" class="w-full h-[420px] object-cover">
+      </div>
+    </section>
+
+    <!-- Core Values -->
+    <section class="bg-surface-container-low border-y border-outline-variant py-section">
+      <div class="max-w-7xl mx-auto px-gutter-lg">
+        <div class="max-w-2xl mb-gutter-xl">
+          <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs" data-design-text-token="headline-lg">Our Guiding Principles</h2>
+          <p class="font-body text-body-md text-on-surface-variant">Three commitments that shape every bottle and jar we prepare.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
+          <article class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">agriculture</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Traceable Harvests</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">We work directly with smallholder farms in Madhya Pradesh and Uttarakhand, harvesting roots and leaves at peak season.</p>
+          </article>
+          <article class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">hourglass_bottom</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Unhurried Preparation</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Oils are simmered slowly over 48 hours and churnas are stone-milled at low temperatures to protect natural aroma.</p>
+          </article>
+          <article class="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+            <span class="material-symbols-outlined text-[28px] text-primary" aria-hidden="true">visibility</span>
+            <h3 class="font-headline text-title-lg text-on-surface">Honest Labels</h3>
+            <p class="font-body text-body-md text-on-surface-variant text-pretty">Every ingredient is listed plainly in its classical proportion—zero mineral oils, synthetic fragrances, or hidden fillers.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Craftsmanship Split -->
+    <section class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <div class="lg:col-span-6 rounded-xl overflow-hidden border border-outline-variant">
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrA1lMj30VTpDPlCcc-keDnzRjX9dQ8VEpYOfL8E7q-H6SZWgIpzAPckhAt3FiOcTPQgDqqc35HdnilQ11kVqAMKsCHdfPrCF_jmdw41Y_vRVY8e1BYITXV4-VpwznG6yxzPLluKi8uLfOunclRzQyIY0PE1QBqaGZCgN6XH7tRq9_RBGOCz1AGgM4TySaOYRyf6hnWtSenznCFK719WxIP-HC0s8mSlrnorQEXIQd6QMupipXk" alt="Stone mortar and pestle grinding dried Ayurvedic herbs" class="w-full h-[380px] object-cover">
+      </div>
+      <div class="lg:col-span-6 flex flex-col gap-gutter-md">
+        <h2 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance" data-design-text-token="headline-lg">Small batches, sealed in amber glass</h2>
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty">
+          Light and plastic degrade delicate botanical oils and powders. Every Gopal product is packed in recyclable amber glass or kraft-lined apothecary pouches, dispatched fresh from our Indore workshop.
+        </p>
+        <div class="grid grid-cols-3 gap-gutter-md pt-gutter-md border-t border-outline-variant">
+          <div>
+            <p class="font-headline text-headline-md text-primary tabular-nums">100%</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Whole botanicals</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-primary tabular-nums">48 hrs</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Taila pak infusion</p>
+          </div>
+          <div>
+            <p class="font-headline text-headline-md text-primary tabular-nums">Zero</p>
+            <p class="font-body text-body-sm text-on-surface-variant">Synthetic fillers</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-on-primary" aria-hidden="true">spa</span>
+          <span class="font-headline text-headline-md text-on-primary">gopal</span>
+        </div>
+        <p class="font-body text-body-md text-on-primary-container max-w-sm">Pure, traditional Ayurveda crafted in small batches. Free shipping across India on orders above ₹999.</p>
+      </div>
+      <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-on-primary">Shop</h3>
+        <a href="../gopal-shop/GopalShop.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">All Products</a>
+        <a href="../gopal-shop/GopalShop.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Churna</a>
+        <a href="../gopal-shop/GopalShop.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Herbal Oils</a>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-on-primary">Policies &amp; Pages</h3>
+        <a href="../gopal-about/GopalAbout.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">About Us</a>
+        <a href="../gopal-contact/GopalContact.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Contact Us</a>
+        <a href="../gopal-cart/GopalCart.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Shopping Cart</a>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-on-primary">Contact</h3>
+        <p class="font-body text-body-sm text-on-primary-container tabular-nums">+91 98111 04200</p>
+        <p class="font-body text-body-sm text-on-primary-container">care@gopalayurveda.in</p>
+        <p class="font-body text-body-sm text-on-primary-container">42, Tilak Nagar Apothecary Lane, Indore, MP 452001</p>
+      </div>
+    </div>
+    <div class="border-t border-primary-container py-gutter-md px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-primary-container">
+        <p class="font-body text-body-sm">© 2026 Gopal Ayurveda. All rights reserved.</p>
+        <p class="font-body text-body-sm">Crafted with classical Indian botanicals</p>
+      </div>
+    </div>
+  </footer>
+
+
+</body></html>

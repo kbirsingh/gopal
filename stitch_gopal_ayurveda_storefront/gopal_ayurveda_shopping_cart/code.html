@@ -1,0 +1,324 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shopping Cart — Gopal Ayurveda</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#143020',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#1E422D',
+        'on-primary-container': '#F5FFF4',
+        'secondary': '#556158',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#D9E6DA',
+        'on-secondary-container': '#131E17',
+        'tertiary': '#8C784E',
+        'on-tertiary': '#0E0E0E',
+        'tertiary-container': '#F3ECE0',
+        'on-tertiary-container': '#3D321B',
+        'accent': '#8C784E',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FAF7EE',
+        'on-background': '#1A1C1A',
+        'surface': '#FAF7EE',
+        'on-surface': '#1A1C1A',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#F5F1E5',
+        'surface-container': '#EFEAD9',
+        'surface-container-high': '#E7E1CE',
+        'surface-container-highest': '#DFD8C3',
+        'on-surface-variant': '#464B45',
+        'outline': '#727973',
+        'outline-variant': '#DCD5C3',
+        'inverse-surface': '#143020',
+        'inverse-on-surface': '#FAF7EE',
+        'inverse-primary': '#AECEB7',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '64px',
+        'page-margin': '24px',
+      },
+      fontFamily: {
+        'display': ['"Playfair"', 'sans-serif'],
+        'headline': ['"Playfair"', 'sans-serif'],
+        'title': ['"Poppins"', 'sans-serif'],
+        'body': ['"Poppins"', 'sans-serif'],
+        'label': ['"Poppins"', 'sans-serif'],
+        'mono': ['"Red Hat Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '62px', letterSpacing: '-0.5px', fontWeight: '500' }],
+        'display-lg-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.25px', fontWeight: '500' }],
+        'headline-lg': ['38px', { lineHeight: '46px', letterSpacing: '-0.3px', fontWeight: '500' }],
+        'headline-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'headline-md': ['28px', { lineHeight: '34px', letterSpacing: '-0.2px', fontWeight: '500' }],
+        'title-lg': ['22px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-sm': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '500' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.6px', fontWeight: '600' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '150ms',
+        'surface-enter': '300ms',
+        'surface-exit': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600&amp;family=Red+Hat+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[1024px] flex flex-col" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+  <!-- Announcement Bar -->
+  <div class="bg-primary text-on-primary py-2 px-gutter-md">
+    <div class="max-w-7xl mx-auto flex items-center justify-center gap-gutter-md text-center">
+      <p class="font-label text-label-md text-on-primary">Free shipping on orders above ₹999 · Pure, traditional Ayurveda</p>
+      <span class="hidden sm:inline-flex items-center rounded-full bg-primary-container text-on-primary-container px-2.5 py-0.5 font-mono text-mono-sm">WELCOME10</span>
+    </div>
+  </div>
+
+  <!-- Shared Navigation -->
+  <header class="sticky top-0 z-30 bg-surface border-b border-outline-variant">
+    <div class="max-w-7xl mx-auto px-gutter-lg h-16 flex items-center justify-between gap-gutter-lg">
+      <a href="../gopal-homepage/GopalHomepage.html" class="flex items-center gap-gutter-sm text-primary">
+        <span class="material-symbols-outlined text-[24px] text-primary" aria-hidden="true">spa</span>
+        <span class="font-headline text-headline-md text-primary tracking-tight">gopal</span>
+      </a>
+      <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xl">
+        <a href="../gopal-homepage/GopalHomepage.html" class="font-label text-label-lg text-on-surface hover:text-primary">Home</a>
+        <a href="../gopal-shop/GopalShop.html" class="font-label text-label-lg text-on-surface hover:text-primary">Shop</a>
+        <a href="../gopal-about/GopalAbout.html" class="font-label text-label-lg text-on-surface hover:text-primary">About Us</a>
+        <a href="../gopal-contact/GopalContact.html" class="font-label text-label-lg text-on-surface hover:text-primary">Contact</a>
+      </nav>
+      <div class="flex items-center gap-gutter-sm">
+        <a href="../gopal-shop/GopalShop.html" aria-label="Search products" class="inline-flex items-center justify-center w-10 h-10 rounded-full text-on-surface hover:bg-surface-container-low">
+          <span class="material-symbols-outlined text-[20px]">search</span>
+        </a>
+        <a href="../gopal-cart/GopalCart.html" aria-label="Shopping cart" class="inline-flex items-center gap-gutter-xs rounded-full bg-primary text-on-primary px-4 py-2 font-label text-label-md hover:bg-primary-container">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_cart</span>
+          <span>Cart</span>
+          <span id="header-cart-count" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-full bg-surface-container-lowest text-primary font-label text-label-sm tabular-nums">2</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
+    <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xl" data-design-text-token="headline-lg">Your Shopping Cart</h1>
+
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <!-- Cart Items -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-md">
+        <!-- Item 1 -->
+        <article class="cart-row rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg" data-price="340" data-qty="1">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBctXK10uAaiqle5kEG40_EnHx0VHUx_5nKPUw-Di74ojRmbKCEnvc_9O1YuxzSNY25qRkab7RkqUc3ZEQwxz1_KFr8qFrBAwysNIGZfg8KgkwEJIxDvE8lGelv9rjlvSQME3CEZh5oJr1xkobAxmLXfRPSkPQbLzCSLivNZAy1UvS6l_dxAbeyVDKBa_E12UqoEr-am4su7QH3J-uSKhs6QJUclbkk9qK5BjWJKjIixsAbwehFUjuWLQ" alt="Bhringraj Hair Oil" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="../gopal-product-detail/GopalProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary">Bhringraj Hair Oil</a>
+              <span class="font-body text-body-sm text-on-surface-variant">Oils · 100ml</span>
+              <span class="font-title text-title-sm text-primary tabular-nums">₹340</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md self-end sm:self-center">
+            <div class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low">
+              <button type="button" onclick="updateRowQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">remove</span>
+              </button>
+              <span class="row-qty w-8 text-center font-title text-title-sm tabular-nums">1</span>
+              <button type="button" onclick="updateRowQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+              </button>
+            </div>
+            <span class="row-total font-title text-title-md text-on-surface tabular-nums min-w-[64px] text-right">₹340</span>
+          </div>
+        </article>
+
+        <!-- Item 2 -->
+        <article class="cart-row rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col sm:flex-row items-start sm:items-center justify-between gap-gutter-lg" data-price="260" data-qty="1">
+          <div class="flex items-center gap-gutter-md">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrD9TLDD_QbNovyD556BzQ6JRQd1ljepfg8HJnjxxQZxG_m_iHzF3YWWjnt_Ti5R7ZnNkJkMSRCL-2Svg7XkQ3DmmwttktPfcfMlsX8zwCyXia4N9nS8FVrC7Q3CTnvmYxDfsBpLIGsVDUCSP_KaKs4Xlmf0jbbvdmBR1mapkJorUJv5pmmJk8ir-J2otAk3Tgkh9eMSw035KnCNt0YIozJroVuVpT4plA_XgC2JrqgdjGU-ifFga2kAoTgakk5_" alt="Ashwagandha Churna" class="w-20 h-20 rounded-md object-cover border border-outline-variant shrink-0">
+            <div class="flex flex-col gap-gutter-xs">
+              <a href="../gopal-product-detail/GopalProductDetail.html" class="font-title text-title-md text-on-surface hover:text-primary">Ashwagandha Churna</a>
+              <span class="font-body text-body-sm text-on-surface-variant">Churna · 50g</span>
+              <span class="font-title text-title-sm text-primary tabular-nums">₹260</span>
+            </div>
+          </div>
+          <div class="flex items-center gap-gutter-md self-end sm:self-center">
+            <div class="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-low">
+              <button type="button" onclick="updateRowQty(this, -1)" aria-label="Decrease quantity" class="w-9 h-9 flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">remove</span>
+              </button>
+              <span class="row-qty w-8 text-center font-title text-title-sm tabular-nums">1</span>
+              <button type="button" onclick="updateRowQty(this, 1)" aria-label="Increase quantity" class="w-9 h-9 flex items-center justify-center text-on-surface">
+                <span class="material-symbols-outlined text-[18px]">add</span>
+              </button>
+            </div>
+            <span class="row-total font-title text-title-md text-on-surface tabular-nums min-w-[64px] text-right">₹260</span>
+          </div>
+        </article>
+
+        <div class="pt-gutter-sm">
+          <a href="../gopal-shop/GopalShop.html" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_back</span>
+            <span>Continue shopping</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Order Summary -->
+      <aside class="lg:col-span-4 rounded-xl bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col gap-gutter-lg">
+        <h2 class="font-headline text-title-lg text-on-surface">Order Summary</h2>
+
+        <!-- Coupon Form -->
+        <div class="flex gap-gutter-xs">
+          <label for="coupon-input" class="sr-only">Coupon code</label>
+          <input id="coupon-input" type="text" placeholder="Coupon code (WELCOME10)" class="flex-1 rounded-full bg-surface-container-lowest border border-outline-variant px-4 py-2 font-mono text-mono-sm text-on-surface focus:border-primary focus:ring-primary">
+          <button type="button" onclick="applyCoupon()" class="rounded-full bg-surface-container-lowest border border-outline-variant px-4 py-2 font-label text-label-md text-primary hover:bg-surface-container">Apply</button>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm border-t border-outline-variant pt-gutter-md">
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>Subtotal</span>
+            <span id="cart-subtotal" class="tabular-nums text-on-surface">₹600</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>Discount</span>
+            <span id="cart-discount" class="tabular-nums text-primary">-₹0</span>
+          </div>
+          <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+            <span>Shipping</span>
+            <span id="cart-shipping" class="tabular-nums text-on-surface">₹60</span>
+          </div>
+        </div>
+
+        <div class="flex items-center justify-between border-t border-outline-variant pt-gutter-md">
+          <span class="font-title text-title-md text-on-surface">Total</span>
+          <span id="cart-total" class="font-headline text-headline-md text-primary tabular-nums">₹660</span>
+        </div>
+
+        <button type="button" class="w-full rounded-full bg-primary text-on-primary py-3.5 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+          Proceed to Checkout
+        </button>
+        <p class="font-body text-body-sm text-on-surface-variant text-center">Free shipping unlocked on orders above ₹999</p>
+      </aside>
+    </div>
+  </main>
+
+  <!-- Shared Footer -->
+  <footer class="bg-primary text-on-primary mt-auto">
+    <div class="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-gutter-xl">
+      <div class="lg:col-span-4 flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <span class="material-symbols-outlined text-[24px] text-on-primary" aria-hidden="true">spa</span>
+          <span class="font-headline text-headline-md text-on-primary">gopal</span>
+        </div>
+        <p class="font-body text-body-md text-on-primary-container max-w-sm">Pure, traditional Ayurveda crafted in small batches. Free shipping across India on orders above ₹999.</p>
+      </div>
+      <div class="lg:col-span-2 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-on-primary">Shop</h3>
+        <a href="../gopal-shop/GopalShop.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">All Products</a>
+        <a href="../gopal-shop/GopalShop.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Churna</a>
+        <a href="../gopal-shop/GopalShop.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Herbal Oils</a>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-on-primary">Policies &amp; Pages</h3>
+        <a href="../gopal-about/GopalAbout.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">About Us</a>
+        <a href="../gopal-contact/GopalContact.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Contact Us</a>
+        <a href="../gopal-cart/GopalCart.html" class="font-body text-body-sm text-on-primary-container hover:text-on-primary">Shopping Cart</a>
+      </div>
+      <div class="lg:col-span-3 flex flex-col gap-gutter-sm">
+        <h3 class="font-title text-title-sm text-on-primary">Contact</h3>
+        <p class="font-body text-body-sm text-on-primary-container tabular-nums">+91 98111 04200</p>
+        <p class="font-body text-body-sm text-on-primary-container">care@gopalayurveda.in</p>
+        <p class="font-body text-body-sm text-on-primary-container">42, Tilak Nagar Apothecary Lane, Indore, MP 452001</p>
+      </div>
+    </div>
+    <div class="border-t border-primary-container py-gutter-md px-gutter-lg">
+      <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-gutter-sm text-on-primary-container">
+        <p class="font-body text-body-sm">© 2026 Gopal Ayurveda. All rights reserved.</p>
+        <p class="font-body text-body-sm">Crafted with classical Indian botanicals</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    let discountPct = 0;
+    function recalculate() {
+      let subtotal = 0;
+      let count = 0;
+      document.querySelectorAll('.cart-row').forEach((row) => {
+        const price = parseInt(row.getAttribute('data-price'), 10);
+        const qty = parseInt(row.getAttribute('data-qty'), 10);
+        subtotal += price * qty;
+        count += qty;
+        row.querySelector('.row-qty').textContent = qty;
+        row.querySelector('.row-total').textContent = '₹' + (price * qty);
+      });
+      const discount = Math.round(subtotal * discountPct);
+      const shipping = subtotal >= 999 || subtotal === 0 ? 0 : 60;
+      document.getElementById('header-cart-count').textContent = count;
+      document.getElementById('cart-subtotal').textContent = '₹' + subtotal;
+      document.getElementById('cart-discount').textContent = '-₹' + discount;
+      document.getElementById('cart-shipping').textContent = shipping === 0 ? 'Free' : '₹' + shipping;
+      document.getElementById('cart-total').textContent = '₹' + (subtotal - discount + shipping);
+    }
+    function updateRowQty(btn, delta) {
+      const row = btn.closest('.cart-row');
+      const next = Math.max(1, parseInt(row.getAttribute('data-qty'), 10) + delta);
+      row.setAttribute('data-qty', next);
+      recalculate();
+    }
+    function applyCoupon() {
+      const code = document.getElementById('coupon-input').value.trim().toUpperCase();
+      discountPct = code === 'WELCOME10' ? 0.1 : code === 'FESTIVE15' ? 0.15 : 0;
+      recalculate();
+    }
+  </script>
+
+
+</body></html>
