@@ -4,6 +4,7 @@ import { HeroCarousel } from "@/components/home/HeroCarousel";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { ProductGrid } from "@/components/product/ProductGrid";
 import { CategoryCard } from "@/components/ui/CategoryCard";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   ABOUT_SECTION_IMAGE,
@@ -104,7 +105,7 @@ export default function HomePage() {
 
       {/* 2. Brand Introduction (Gopal's Philosophy) */}
       <section className="max-w-5xl mx-auto px-gutter-lg py-gutter-xl text-center">
-        <div className="flex flex-col items-center gap-gutter-md">
+        <Reveal className="flex flex-col items-center gap-gutter-md">
           <span className="font-label text-label-md text-on-tertiary-container uppercase tracking-widest">
             Our Philosophy
           </span>
@@ -114,21 +115,25 @@ export default function HomePage() {
           <p className="font-body text-body-lg text-on-surface-variant max-w-prose text-pretty">
             At Gopal, Ayurveda is a quiet daily practice rather than a passing trend. We partner directly with Indian growers, dry each harvest in the shade, and prepare classical oils, churnas, and tablets in small batches so every jar arrives fresh, fragrant, and true to its roots.
           </p>
-        </div>
+        </Reveal>
       </section>
 
       {/* 3. Shop by Categories */}
       <section className="bg-surface-container-low border-y border-outline-variant py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg">
-          <SectionHeading
-            title="Shop by Categories"
-            subtitle="Explore classical forms tailored for your daily routine."
-            actionLabel="Browse full catalogue"
-            actionHref="/shop"
-          />
+          <Reveal>
+            <SectionHeading
+              title="Shop by Categories"
+              subtitle="Explore classical forms tailored for your daily routine."
+              actionLabel="Browse full catalogue"
+              actionHref="/shop"
+            />
+          </Reveal>
           <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-lg items-stretch">
-            {categories.map((category) => (
-              <CategoryCard key={category.id} category={category} />
+            {categories.map((category, index) => (
+              <Reveal key={category.id} delay={index * 70} className="h-full">
+                <CategoryCard category={category} />
+              </Reveal>
             ))}
           </div>
         </div>
@@ -136,19 +141,21 @@ export default function HomePage() {
 
       {/* 4. Featured Products */}
       <section className="max-w-7xl mx-auto px-gutter-lg py-section">
-        <SectionHeading
-          title="Featured Products"
-          subtitle="Customer favourites from our apothecary, crafted in small batches."
-          actionLabel={`View all ${totalProducts} products`}
-          actionHref="/shop"
-        />
+        <Reveal>
+          <SectionHeading
+            title="Featured Products"
+            subtitle="Customer favourites from our apothecary, crafted in small batches."
+            actionLabel={`View all ${totalProducts} products`}
+            actionHref="/shop"
+          />
+        </Reveal>
         <ProductGrid products={featuredProducts} columns={4} />
       </section>
 
       {/* 5. The Gopal Journey / How It Works */}
       <section className="bg-surface-container-low border-y border-outline-variant py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="lg:col-span-5 flex flex-col gap-gutter-lg">
+          <Reveal className="lg:col-span-5 flex flex-col gap-gutter-lg">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
               The Gopal Journey
             </h2>
@@ -164,24 +171,27 @@ export default function HomePage() {
                 className="object-cover"
               />
             </div>
-          </div>
+          </Reveal>
 
           <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-gutter-lg items-stretch">
-            {JOURNEY_STEPS.map((step) => (
-              <article
+            {JOURNEY_STEPS.map((step, index) => (
+              <Reveal
                 key={step.id}
-                className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
+                delay={index * 90}
+                className="h-full"
               >
-                <div className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
-                  <JourneyIcon icon={step.icon} />
-                </div>
-                <h3 className="font-headline text-title-lg text-on-surface">
-                  {step.title}
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                  {step.description}
-                </p>
-              </article>
+                <article className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                  <div className="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center">
+                    <JourneyIcon icon={step.icon} />
+                  </div>
+                  <h3 className="font-headline text-title-lg text-on-surface">
+                    {step.title}
+                  </h3>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    {step.description}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -189,28 +199,27 @@ export default function HomePage() {
 
       {/* 6. Why Choose Gopal Ayurvedic Center? */}
       <section className="max-w-7xl mx-auto px-gutter-lg py-section">
-        <div className="max-w-2xl mb-gutter-xl">
+        <Reveal className="max-w-2xl mb-gutter-xl">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs">
             Why Choose Gopal Ayurvedic Center?
           </h2>
           <p className="font-body text-body-md text-on-surface-variant">
             Everyday transparency in sourcing, ingredients, and small-batch craft.
           </p>
-        </div>
+        </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter-lg items-stretch">
-          {WHY_CHOOSE_ITEMS.map((item) => (
-            <div
-              key={item.id}
-              className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm"
-            >
-              <WhyIcon icon={item.icon} />
-              <h3 className="font-title text-title-md text-on-surface">
-                {item.title}
-              </h3>
-              <p className="font-body text-body-sm text-on-surface-variant">
-                {item.description}
-              </p>
-            </div>
+          {WHY_CHOOSE_ITEMS.map((item, index) => (
+            <Reveal key={item.id} delay={index * 80} className="h-full">
+              <div className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-sm">
+                <WhyIcon icon={item.icon} />
+                <h3 className="font-title text-title-md text-on-surface">
+                  {item.title}
+                </h3>
+                <p className="font-body text-body-sm text-on-surface-variant">
+                  {item.description}
+                </p>
+              </div>
+            </Reveal>
           ))}
         </div>
       </section>
@@ -218,7 +227,7 @@ export default function HomePage() {
       {/* 7. About Gopal Ayurvedic Center */}
       <section className="bg-surface-container-low border-y border-outline-variant py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-          <div className="relative lg:col-span-6 h-[400px] rounded-xl overflow-hidden border border-outline-variant">
+          <Reveal className="relative lg:col-span-6 h-[400px] rounded-xl overflow-hidden border border-outline-variant">
             <Image
               src={ABOUT_SECTION_IMAGE}
               alt="Gopal organic Ayurvedic herb farm at golden hour"
@@ -226,8 +235,8 @@ export default function HomePage() {
               sizes="(max-width: 1024px) 100vw, 50vw"
               className="object-cover"
             />
-          </div>
-          <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+          </Reveal>
+          <Reveal className="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
             <span className="inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-md">
               About Gopal
             </span>
@@ -243,44 +252,45 @@ export default function HomePage() {
             >
               Read Our Story
             </Link>
-          </div>
+          </Reveal>
         </div>
       </section>
 
       {/* 8. Customer Testimonials */}
       <section className="max-w-7xl mx-auto px-gutter-lg py-section">
-        <div className="max-w-2xl mb-gutter-xl">
+        <Reveal className="max-w-2xl mb-gutter-xl">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs">
             Customer Testimonials
           </h2>
           <p className="font-body text-body-md text-on-surface-variant">
             Notes from households who have made Gopal part of their daily routine.
           </p>
-        </div>
+        </Reveal>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-          {testimonials.map((t) => (
-            <article
-              key={t.id}
-              className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md"
-            >
-              <p className="font-body text-body-md text-on-surface text-pretty">
-                “{t.quote}”
-              </p>
-              <div className="pt-gutter-sm border-t border-outline-variant">
-                <p className="font-title text-title-sm text-on-surface">
-                  {t.author}
+          {testimonials.map((t, index) => (
+            <Reveal key={t.id} delay={index * 90} className="h-full">
+              <article className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <p className="font-body text-body-md text-on-surface text-pretty">
+                  “{t.quote}”
                 </p>
-                <p className="font-body text-body-sm text-on-surface-variant">
-                  Verified Buyer · {t.productName}
-                </p>
-              </div>
-            </article>
+                <div className="pt-gutter-sm border-t border-outline-variant">
+                  <p className="font-title text-title-sm text-on-surface">
+                    {t.author}
+                  </p>
+                  <p className="font-body text-body-sm text-on-surface-variant">
+                    Verified Buyer · {t.productName}
+                  </p>
+                </div>
+              </article>
+            </Reveal>
           ))}
         </div>
       </section>
 
       {/* 9. Newsletter Subscription */}
-      <NewsletterSection />
+      <Reveal>
+        <NewsletterSection />
+      </Reveal>
     </>
   );
 }

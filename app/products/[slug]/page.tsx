@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { ProductDetailClient } from "@/components/product/ProductDetailClient";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { Reveal } from "@/components/ui/Reveal";
 import { SectionHeading } from "@/components/ui/SectionHeading";
 import {
   getAllProducts,
@@ -47,12 +48,14 @@ export default async function ProductDetailPage({ params }: ProductPageProps) {
       <ProductDetailClient product={product} />
 
       <section className="pt-section mt-section border-t border-outline-variant">
-        <SectionHeading
-          title="Related Products"
-          subtitle="More small-batch formulations from our apothecary."
-          actionLabel="View all products"
-          actionHref="/shop"
-        />
+        <Reveal>
+          <SectionHeading
+            title="Related Products"
+            subtitle="More small-batch formulations from our apothecary."
+            actionLabel="View all products"
+            actionHref="/shop"
+          />
+        </Reveal>
         <ProductGrid products={related} columns={4} />
       </section>
     </div>

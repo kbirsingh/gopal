@@ -1,4 +1,5 @@
 import { Product } from "@/types";
+import { Reveal } from "@/components/ui/Reveal";
 import { ProductCard } from "./ProductCard";
 
 interface ProductGridProps {
@@ -19,12 +20,14 @@ export function ProductGrid({
 
   return (
     <div className={`grid ${gridCols} gap-gutter-lg items-stretch`}>
-      {products.map((product) => (
-        <ProductCard
+      {products.map((product, index) => (
+        <Reveal
           key={product.id}
-          product={product}
-          showRating={showRating}
-        />
+          delay={Math.min(index, 8) * 70}
+          className="h-full"
+        >
+          <ProductCard product={product} showRating={showRating} />
+        </Reveal>
       ))}
     </div>
   );

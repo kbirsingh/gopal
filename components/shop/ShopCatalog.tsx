@@ -3,6 +3,7 @@
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
 import { ProductGrid } from "@/components/product/ProductGrid";
+import { Reveal } from "@/components/ui/Reveal";
 import { Category, Product } from "@/types";
 
 interface ShopCatalogProps {
@@ -71,7 +72,7 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
   return (
     <div className="max-w-7xl w-full mx-auto px-gutter-lg py-gutter-xl">
       {/* Page Header */}
-      <div className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant mb-gutter-xl">
+      <Reveal className="flex flex-col md:flex-row md:items-end justify-between gap-gutter-lg pb-gutter-lg border-b border-outline-variant mb-gutter-xl">
         <div>
           <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs">
             Shop Apothecary
@@ -126,11 +127,11 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
             </select>
           </div>
         </div>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl">
         {/* Sidebar Filters */}
-        <aside className="lg:col-span-3 flex flex-col gap-gutter-lg">
+        <Reveal className="lg:col-span-3 flex flex-col gap-gutter-lg">
           <div className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex flex-col gap-gutter-md">
             <h2 className="font-title text-title-md text-on-surface">
               Categories
@@ -176,10 +177,10 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
               <span className="font-mono text-mono-sm text-primary">FESTIVE15</span> on ₹999+.
             </p>
           </div>
-        </aside>
+        </Reveal>
 
         {/* Product Grid */}
-        <div className="lg:col-span-9">
+        <Reveal delay={120} className="lg:col-span-9">
           {filteredProducts.length > 0 ? (
             <ProductGrid
               products={filteredProducts}
@@ -206,7 +207,7 @@ export function ShopCatalog({ products, categories }: ShopCatalogProps) {
               </button>
             </div>
           )}
-        </div>
+        </Reveal>
       </div>
     </div>
   );

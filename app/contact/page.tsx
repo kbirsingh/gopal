@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ContactForm } from "@/components/contact/ContactForm";
+import { Reveal } from "@/components/ui/Reveal";
 import { STORE_INFO } from "@/data/homepage";
 
 export const metadata: Metadata = {
@@ -11,19 +12,19 @@ export const metadata: Metadata = {
 export default function ContactPage() {
   return (
     <div className="max-w-7xl w-full mx-auto px-gutter-lg py-section">
-      <div className="max-w-2xl mb-gutter-xl">
+      <Reveal className="max-w-2xl mb-gutter-xl">
         <h1 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs">
           Contact Us
         </h1>
         <p className="font-body text-body-lg text-on-surface-variant">
           Questions about an order, product ingredients, or wholesale enquiries? Reach our Indore apothecary team directly.
         </p>
-      </div>
+      </Reveal>
 
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Contact Info Cards */}
         <div className="lg:col-span-5 flex flex-col gap-gutter-md">
-          <div className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+          <Reveal className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
             <svg
               className="w-6 h-6 text-primary mt-0.5 shrink-0"
               viewBox="0 0 24 24"
@@ -43,9 +44,9 @@ export default function ContactPage() {
                 {STORE_INFO.hours}
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+          <Reveal delay={90} className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
             <svg
               className="w-6 h-6 text-primary mt-0.5 shrink-0"
               viewBox="0 0 24 24"
@@ -66,9 +67,9 @@ export default function ContactPage() {
                 We reply within 1 business day
               </p>
             </div>
-          </div>
+          </Reveal>
 
-          <div className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
+          <Reveal delay={180} className="rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-lg flex items-start gap-gutter-md">
             <svg
               className="w-6 h-6 text-primary mt-0.5 shrink-0"
               viewBox="0 0 24 24"
@@ -88,11 +89,13 @@ export default function ContactPage() {
                 {STORE_INFO.address}
               </p>
             </div>
-          </div>
+          </Reveal>
         </div>
 
         {/* Enquiry Form */}
-        <ContactForm />
+        <Reveal delay={120} className="lg:col-span-7">
+          <ContactForm />
+        </Reveal>
       </div>
     </div>
   );

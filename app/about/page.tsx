@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { ABOUT_SECTION_IMAGE, JOURNEY_IMAGE } from "@/data/homepage";
+import { Reveal } from "@/components/ui/Reveal";
 
 export const metadata: Metadata = {
   title: "About Us — Gopal Ayurvedic Center",
@@ -62,7 +63,7 @@ export default function AboutPage() {
     <>
       {/* Hero Story Header */}
       <section className="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <div className="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
+        <Reveal className="lg:col-span-6 flex flex-col items-start gap-gutter-lg">
           <span className="inline-flex items-center rounded-full bg-tertiary-container text-on-tertiary-container px-3 py-1 font-label text-label-md">
             Our Story
           </span>
@@ -78,9 +79,9 @@ export default function AboutPage() {
           >
             Explore the Apothecary
           </Link>
-        </div>
+        </Reveal>
 
-        <div className="relative lg:col-span-6 h-[420px] rounded-xl overflow-hidden border border-outline-variant">
+        <Reveal className="relative lg:col-span-6 h-[420px] rounded-xl overflow-hidden border border-outline-variant">
           <Image
             src={ABOUT_SECTION_IMAGE}
             alt="Gopal organic Ayurvedic herb farm at golden hour"
@@ -89,35 +90,34 @@ export default function AboutPage() {
             className="object-cover"
             priority
           />
-        </div>
+        </Reveal>
       </section>
 
       {/* Core Values */}
       <section className="bg-surface-container-low border-y border-outline-variant py-section">
         <div className="max-w-7xl mx-auto px-gutter-lg">
-          <div className="max-w-2xl mb-gutter-xl">
+          <Reveal className="max-w-2xl mb-gutter-xl">
             <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface mb-gutter-xs">
               Our Guiding Principles
             </h2>
             <p className="font-body text-body-md text-on-surface-variant">
               Three commitments that shape every bottle and jar we prepare.
             </p>
-          </div>
+          </Reveal>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-gutter-lg items-stretch">
-            {PRINCIPLES.map((item) => (
-              <article
-                key={item.id}
-                className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm"
-              >
-                <PrincipleIcon name={item.icon} />
-                <h3 className="font-headline text-title-lg text-on-surface">
-                  {item.title}
-                </h3>
-                <p className="font-body text-body-md text-on-surface-variant text-pretty">
-                  {item.description}
-                </p>
-              </article>
+            {PRINCIPLES.map((item, index) => (
+              <Reveal key={item.id} delay={index * 100} className="h-full">
+                <article className="h-full rounded-lg bg-surface-container-lowest border border-outline-variant p-gutter-xl flex flex-col gap-gutter-sm">
+                  <PrincipleIcon name={item.icon} />
+                  <h3 className="font-headline text-title-lg text-on-surface">
+                    {item.title}
+                  </h3>
+                  <p className="font-body text-body-md text-on-surface-variant text-pretty">
+                    {item.description}
+                  </p>
+                </article>
+              </Reveal>
             ))}
           </div>
         </div>
@@ -125,7 +125,7 @@ export default function AboutPage() {
 
       {/* Craftsmanship Split */}
       <section className="max-w-7xl mx-auto px-gutter-lg py-section grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
-        <div className="relative lg:col-span-6 h-[380px] rounded-xl overflow-hidden border border-outline-variant">
+        <Reveal className="relative lg:col-span-6 h-[380px] rounded-xl overflow-hidden border border-outline-variant">
           <Image
             src={JOURNEY_IMAGE}
             alt="Stone mortar and pestle grinding dried Ayurvedic herbs"
@@ -133,9 +133,9 @@ export default function AboutPage() {
             sizes="(max-width: 1024px) 100vw, 50vw"
             className="object-cover"
           />
-        </div>
+        </Reveal>
 
-        <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+        <Reveal className="lg:col-span-6 flex flex-col gap-gutter-md">
           <h2 className="font-headline text-headline-lg-mobile lg:text-headline-lg text-on-surface text-balance">
             Small batches, sealed in amber glass
           </h2>
@@ -168,7 +168,7 @@ export default function AboutPage() {
               </p>
             </div>
           </div>
-        </div>
+        </Reveal>
       </section>
     </>
   );

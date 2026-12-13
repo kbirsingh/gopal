@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { FormEvent, useEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
 import { STORE_INFO } from "@/data/homepage";
@@ -23,12 +24,12 @@ export function CartDrawer() {
     clearCoupon,
   } = useCart();
 
+  const router = useRouter();
   const [couponInput, setCouponInput] = useState("");
   const [couponFeedback, setCouponFeedback] = useState<{
     ok: boolean;
     message: string;
   } | null>(null);
-  const [checkoutNotice, setCheckoutNotice] = useState(false);
 
   useEffect(() => {
     if (!isCartOpen) return;
@@ -39,8 +40,6 @@ export function CartDrawer() {
     return () => window.removeEventListener("keydown", handleKeyDown);
   }, [isCartOpen, closeCart]);
 
-  if (!isCartOpen) return null;
-
   const handleApplyCoupon = (e: FormEvent) => {
     e.preventDefault();
     const res = applyCouponCode(couponInput);
@@ -49,20 +48,30 @@ export function CartDrawer() {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end"
+      className={`fixed inset-0 z-50 flex justify-end ${
+        isCartOpen ? "pointer-events-auto" : "pointer-events-none"
+      }`}
       role="dialog"
       aria-modal="true"
       aria-label="Shopping Bag"
+      aria-hidden={!isCartOpen}
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-on-surface/40 backdrop-blur-[2px] transition-opacity"
+        className={`fixed inset-0 bg-on-surface/40 backdrop-blur-[2px] transition-opacity duration-300 ${
+          isCartOpen ? "opacity-100" : "opacity-0"
+        }`}
         onClick={closeCart}
         aria-hidden="true"
       />
 
       {/* Right-side Sliding Drawer */}
-      <aside className="relative z-10 w-full max-w-md bg-surface-container-lowest h-full flex flex-col border-l border-outline-variant shadow-2xl">
+      <aside
+        inert={!isCartOpen}
+        className={`relative z-10 w-full max-w-md bg-surface-container-lowest h-full flex flex-col border-l border-outline-variant shadow-2xl transition-transform duration-300 ease-out ${
+          isCartOpen ? "translate-x-0" : "translate-x-full"
+        }`}
+      >
         {/* Header */}
         <div className="px-gutter-lg py-gutter-lg border-b border-outline-variant flex items-start justify-between gap-gutter-md bg-surface">
           <div>
@@ -332,17 +341,14 @@ export function CartDrawer() {
 
             <button
               type="button"
-              onClick={() => setCheckoutNotice(true)}
+              onClick={() => {
+                closeCart();
+                router.push("/checkout");
+              }}
               className="w-full rounded-full bg-primary text-on-primary py-3.5 font-label text-label-lg uppercase tracking-wider hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
             >
               Proceed to Checkout
             </button>
-
-            {checkoutNotice && (
-              <p className="font-body text-body-sm text-on-surface-variant bg-surface-container-lowest border border-outline-variant rounded-md p-2.5 text-center">
-                Frontend preview only — checkout will be connected to your backend APIs later.
-              </p>
-            )}
 
             <p className="font-body text-body-sm text-on-surface-variant text-center">
               {subtotal >= STORE_INFO.freeShippingThreshold

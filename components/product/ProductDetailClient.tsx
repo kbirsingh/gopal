@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useState } from "react";
+import { useLayoutEffect, useState } from "react";
 import { useCart } from "@/context/CartContext";
+import { Reveal } from "@/components/ui/Reveal";
 import { Product } from "@/types";
 
 interface ProductDetailClientProps {
@@ -11,11 +12,18 @@ interface ProductDetailClientProps {
 }
 
 export function ProductDetailClient({ product }: ProductDetailClientProps) {
-  const { addItem } = useCart();
+  const { addItem, items, updateQuantity, openCart } = useCart();
   const [selectedImageIndex, setSelectedImageIndex] = useState(0);
   const [selectedVariantIndex, setSelectedVariantIndex] = useState(0);
   const [quantity, setQuantity] = useState(1);
   const [addedFeedback, setAddedFeedback] = useState(false);
+
+  // Next.js preserves page state across navigations (Activity), so reset the
+  // pending quantity when this page is hidden. Cart quantities live in
+  // CartContext and are unaffected.
+  useLayoutEffect(() => {
+    return () => setQuantity(1);
+  }, []);
 
   const activeVariant =
     product.variants[selectedVariantIndex] ?? {
@@ -24,6 +32,30 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
     };
 
   const activeImage = product.images[selectedImageIndex] ?? product.images[0];
+
+  // Once this variant is in the bag, the stepper edits the cart quantity
+  // directly; otherwise it sets how many units "Add to Cart" will add.
+  const cartItem = items.find(
+    (item) =>
+      item.productId === product.id && item.packSize === activeVariant.label
+  );
+  const displayQuantity = cartItem ? cartItem.quantity : quantity;
+
+  const handleDecrease = () => {
+    if (cartItem) {
+      updateQuantity(product.id, activeVariant.label, cartItem.quantity - 1);
+    } else {
+      setQuantity((q) => Math.max(1, q - 1));
+    }
+  };
+
+  const handleIncrease = () => {
+    if (cartItem) {
+      updateQuantity(product.id, activeVariant.label, cartItem.quantity + 1);
+    } else {
+      setQuantity((q) => q + 1);
+    }
+  };
 
   const handleAddToCart = () => {
     addItem(product, activeVariant.label, quantity);
@@ -55,7 +87,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
       {/* Product Detail Split */}
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
         {/* Gallery */}
-        <div className="lg:col-span-6 flex flex-col gap-gutter-md">
+        <Reveal className="lg:col-span-6 flex flex-col gap-gutter-md">
           <div className="relative aspect-square rounded-xl overflow-hidden bg-surface-container-low border border-outline-variant">
             <Image
               src={activeImage}
@@ -95,10 +127,10 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               })}
             </div>
           )}
-        </div>
+        </Reveal>
 
         {/* Details */}
-        <div className="lg:col-span-6 flex flex-col gap-gutter-lg">
+        <Reveal delay={120} className="lg:col-span-6 flex flex-col gap-gutter-lg">
           <div className="flex flex-col gap-gutter-xs">
             <span className="font-label text-label-md text-on-tertiary-container uppercase tracking-wider">
               {product.category}
@@ -163,7 +195,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
             <div className="inline-flex items-center rounded-full border border-outline-variant bg-surface-container-lowest">
               <button
                 type="button"
-                onClick={() => setQuantity((q) => Math.max(1, q - 1))}
+                onClick={handleDecrease}
                 aria-label="Decrease quantity"
                 className="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary cursor-pointer"
               >
@@ -172,11 +204,11 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
                 </svg>
               </button>
               <span className="w-8 text-center font-title text-title-sm tabular-nums">
-                {quantity}
+                {displayQuantity}
               </span>
               <button
                 type="button"
-                onClick={() => setQuantity((q) => q + 1)}
+                onClick={handleIncrease}
                 aria-label="Increase quantity"
                 className="w-11 h-11 flex items-center justify-center text-on-surface hover:text-primary cursor-pointer"
               >
@@ -186,25 +218,47 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               </button>
             </div>
 
-            <button
-              type="button"
-              onClick={handleAddToCart}
-              className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-8 py-3.5 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
-            >
-              <svg
-                className="w-5 h-5"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                aria-hidden="true"
+            {cartItem ? (
+              <button
+                type="button"
+                onClick={openCart}
+                className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-8 py-3.5 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
               >
-                <circle cx="9" cy="20" r="1.5" />
-                <circle cx="17" cy="20" r="1.5" />
-                <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 8H6" />
-              </svg>
-              <span>{addedFeedback ? "Added to Cart" : "Add to Cart"}</span>
-            </button>
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M20 6 9 17l-5-5" />
+                </svg>
+                <span>In Your Bag · View Cart</span>
+              </button>
+            ) : (
+              <button
+                type="button"
+                onClick={handleAddToCart}
+                className="flex-1 min-w-[200px] inline-flex items-center justify-center gap-gutter-sm rounded-full bg-primary text-on-primary px-8 py-3.5 font-label text-label-lg hover:bg-primary-container transition-colors duration-state-change cursor-pointer"
+              >
+                <svg
+                  className="w-5 h-5"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  aria-hidden="true"
+                >
+                  <circle cx="9" cy="20" r="1.5" />
+                  <circle cx="17" cy="20" r="1.5" />
+                  <path d="M3 4h2l2.4 11.2a1 1 0 0 0 1 .8h9.6a1 1 0 0 0 1-.8L21 8H6" />
+                </svg>
+                <span>{addedFeedback ? "Added to Cart" : "Add to Cart"}</span>
+              </button>
+            )}
           </div>
 
           {/* Key Ingredients & Usage */}
@@ -238,7 +292,7 @@ export function ProductDetailClient({ product }: ProductDetailClientProps) {
               )}
             </div>
           )}
-        </div>
+        </Reveal>
       </div>
     </>
   );

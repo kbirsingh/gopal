@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { FormEvent, useState } from "react";
 import { useAuth } from "@/context/AuthContext";
+import { Reveal } from "@/components/ui/Reveal";
 import { DEMO_ORDERS } from "@/services/authService";
 
 type Tab = "profile" | "addresses" | "orders";
@@ -119,7 +120,7 @@ export function AccountView() {
   return (
     <div className="max-w-5xl w-full mx-auto px-gutter-lg py-gutter-xl">
       {/* Header with Brand Logo & User Summary */}
-      <div className="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg mb-gutter-xl">
+      <Reveal className="rounded-xl bg-surface-container-low border border-outline-variant p-gutter-xl flex flex-col sm:flex-row sm:items-center justify-between gap-gutter-lg mb-gutter-xl">
         <div className="flex items-center gap-gutter-md">
           <div className="relative w-14 h-14 rounded-full overflow-hidden border border-outline-variant bg-surface-container-lowest shrink-0">
             <Image
@@ -147,10 +148,10 @@ export function AccountView() {
         >
           Sign Out
         </button>
-      </div>
+      </Reveal>
 
       {/* Tabs */}
-      <div className="flex flex-wrap gap-gutter-sm border-b border-outline-variant pb-gutter-md mb-gutter-xl">
+      <Reveal className="flex flex-wrap gap-gutter-sm border-b border-outline-variant pb-gutter-md mb-gutter-xl">
         {(
           [
             { id: "profile", label: "Profile Details" },
@@ -174,10 +175,11 @@ export function AccountView() {
             </button>
           );
         })}
-      </div>
+      </Reveal>
 
       {/* Tab 1: Profile Details */}
       {activeTab === "profile" && (
+        <Reveal>
         <section className="rounded-xl bg-surface-container-lowest border border-outline-variant p-gutter-xl">
           <div className="flex items-center justify-between mb-gutter-lg">
             <h2 className="font-headline text-title-lg text-on-surface">
@@ -286,10 +288,12 @@ export function AccountView() {
             </p>
           )}
         </section>
+        </Reveal>
       )}
 
       {/* Tab 2: Saved Addresses */}
       {activeTab === "addresses" && (
+        <Reveal>
         <section className="flex flex-col gap-gutter-lg">
           <div className="flex items-center justify-between">
             <h2 className="font-headline text-title-lg text-on-surface">
@@ -426,10 +430,12 @@ export function AccountView() {
             ))}
           </div>
         </section>
+        </Reveal>
       )}
 
       {/* Tab 3: Order History */}
       {activeTab === "orders" && (
+        <Reveal>
         <section className="flex flex-col gap-gutter-md">
           <div className="flex items-center justify-between mb-gutter-xs">
             <h2 className="font-headline text-title-lg text-on-surface">
@@ -497,6 +503,7 @@ export function AccountView() {
             </article>
           ))}
         </section>
+        </Reveal>
       )}
     </div>
   );
